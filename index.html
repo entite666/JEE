@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Tracker — Your Daily Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="logo">JEE
+      </div>
+      <div class="tagline">// your daily command center</div>
+    </div>
+    <div class="header-right">
+      <div class="date-str" id="date-str"></div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card s1">
+      <div class="stat-label">Streak</div>
+      <div class="stat-value" id="streak-val">0</div>
+    </div>
+    <div class="stat-card s2">
+      <div class="stat-label">Days left</div>
+      <div class="stat-value" id="days-val">—</div>
+    </div>
+    <div class="stat-card s3">
+      <div class="stat-label">Chapters</div>
+      <div class="stat-value" id="chap-val">0/10</div>
+    </div>
+    <div class="stat-card s4">
+      <div class="stat-label">Today</div>
+      <div class="stat-value" id="today-val">0/30</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Daily Quest</div>
+      <div class="section-badge" id="quest-badge" style="background:rgba(108,99,255,0.1);color:var(--accent)">0 / 3 done</div>
+    </div>
+    <div class="quest-grid">
+      <div class="quest-card math-card" id="qc-math">
+        <div class="q-subject">Math</div>
+        <div class="q-count" id="q-math">0</div>
+        <div class="q-label">/ 10 questions</div>
+        <div class="q-bar"><div class="q-fill" id="qb-math" style="width:0%"></div></div>
+      </div>
+      <div class="quest-card phy-card" id="qc-phy">
+        <div class="q-subject">Physics</div>
+        <div class="q-count" id="q-phy">0</div>
+        <div class="q-label">/ 10 questions</div>
+        <div class="q-bar"><div class="q-fill" id="qb-phy" style="width:0%"></div></div>
+      </div>
+      <div class="quest-card chem-card" id="qc-chem">
+        <div class="q-subject">Chemistry</div>
+        <div class="q-count" id="q-chem">0</div>
+        <div class="q-label">/ 10 questions</div>
+        <div class="q-bar"><div class="q-fill" id="qb-chem" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="add-row">
+      <button class="add-btn math" onclick="addQ('math')">+ Math</button>
+      <button class="add-btn phy"  onclick="addQ('phy')">+ Physics</button>
+      <button class="add-btn chem" onclick="addQ('chem')">+ Chemistry</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">7-Day Streak</div>
+      <div class="section-badge" id="streak-badge" style="background:rgba(67,233,123,0.1);color:var(--accent3)">0 days 🔥</div>
+    </div>
+    <div class="streak-row" id="streak-row"></div>
+  </div>
+
+  <!-- Chapters with tabs -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Chapters</div>
+      <div class="section-badge" id="chap-badge" style="background:rgba(108,99,255,0.1);color:var(--accent)">0%</div>
+    </div>
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab('math')" id="tab-math">Math</button>
+      <button class="tab" onclick="switchTab('phy')"  id="tab-phy">Physics</button>
+      <button class="tab" onclick="switchTab('chem')" id="tab-chem">Chemistry</button>
+    </div>
+    <ul class="chapter-list" id="chapter-list"></ul>
+  </div>
+
+  <!-- Notifications + Weekly Test -->
+  <div class="two-col">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Reminders</div>
+        <div class="section-badge" id="notif-badge" style="background:rgba(255,101,132,0.1);color:var(--phy)">off</div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;font-family:'Space Mono',monospace;">Get browser notifications for daily study reminders.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="add-btn" id="notif-btn" onclick="requestNotifications()" style="width:100%;text-align:center;">Enable notifications</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;white-space:nowrap;">Daily reminder at</span>
+          <input type="time" id="reminder-time" value="08:00" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;font-family:'Space Mono',monospace;font-size:12px;flex:1;">
+          <button class="add-btn" onclick="setReminder()" style="white-space:nowrap;">Set</button>
+        </div>
+        <button class="add-btn phy" onclick="testNotification()" style="width:100%;text-align:center;">Send test notification</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Weekly Test</div>
+        <div class="section-badge" id="test-badge" style="background:rgba(67,233,123,0.1);color:var(--accent3)">Sunday</div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;font-family:'Space Mono',monospace;">Theory test reminder every Sunday.</p>
+      <div id="test-countdown" style="font-size:22px;font-weight:800;color:var(--accent3);margin-bottom:14px;font-family:'Space Mono',monospace;"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;">Last test score</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="number" id="test-score" min="0" max="100" placeholder="Score %" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;font-family:'Space Mono',monospace;font-size:12px;width:100px;">
+          <button class="add-btn chem" onclick="saveTestScore()">Save score</button>
+        </div>
+        <div id="test-history" style="font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;margin-top:4px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Roadmap</div>
+    </div>
+    <div id="roadmap"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
